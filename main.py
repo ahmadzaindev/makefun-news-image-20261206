@@ -320,9 +320,11 @@ def render():
     polygon_fill([(sx + 196, sy + 26), (sx + 252, sy + 34), (sx + 218, sy + 38),
                   (sx + 212, sy + 46), (sx + 204, sy + 37)], (8, 10, 18))
     line(sx + 150, sy + 20, sx + 196, sy + 28, (150, 160, 190), 2)
-    gx, gy = sx + 118, sy + sh - 96
-    for r, c in ((26, (120, 70, 40)), (18, (190, 110, 50)), (11, (240, 170, 80))):
+    gx, gy = sx + 118, sy + sh - 72
+    for r, c in ((17, (120, 70, 40)), (11, (190, 110, 50)), (6, (240, 170, 80))):
         ellipse_fill(gx, gy, r, r, c)
+    for i in range(4):  # smoke puffs rising from the glow
+        ellipse_fill(gx + 4 + i * 5, gy - 14 - i * 9, 5 + i, 4 + i, (90, 92, 104))
     rect_outline(sx, sy, sw, sh, LINE, 2)
     centered("Gaza City before dawn, Sunday.", "NR", 11, sx + sw // 2, sy + sh + 5, fill=MUTED)
 
